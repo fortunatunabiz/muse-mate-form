@@ -474,11 +474,13 @@
               <label class="flabel" for="wantMeet">知り合いたい人 <span class="req">必須</span></label>
               <textarea id="wantMeet" placeholder="例：地域で活動している方、新しい事業に挑戦中の方と情報交換したいです。"></textarea>
               <p class="note">「社長と知り合いたい」「代表取締役の方」など、肩書き・役職での希望を書いても、その条件でのすり合わせには対応できません。社長を優先して提案する設定はありますが、その場合は提案が社長のみになります。</p>
+              <p class="note">改行を入れた場合、改行は自動で修正され、文章は詰めて登録されます。</p>
               <p class="err">知り合いたい人を入力してください。</p>
             </div>
             <div class="field" data-required="avoid">
               <label class="flabel" for="avoidMeet">知り合いたくない人 <span class="req">必須</span></label>
               <textarea id="avoidMeet" placeholder="例：営業色の強い方、投資の勧誘目的の方はご遠慮ください。"></textarea>
+              <p class="note">改行を入れた場合、改行は自動で修正され、文章は詰めて登録されます。</p>
               <p class="err">知り合いたくない人を入力してください。</p>
             </div>
           </section>
@@ -910,8 +912,8 @@
           html += row("都道府県", els.prefecture.value + "（エリアは運営側で分類）");
           html += row("自己紹介", packBio(els.bio.value));
           html += row("目的", state.purposes.join("、"));
-          html += row("知り合いたい人", els.want.value.trim());
-          html += row("知り合いたくない人", els.avoid.value.trim());
+          html += row("知り合いたい人", packBio(els.want.value));
+          html += row("知り合いたくない人", packBio(els.avoid.value));
           html += row("つながり方", "LINE（成立時のみ、LINEでつながるボタンを表示）");
           html += row("Gmail", els.gmail.value.trim() + "（運営からの連絡用。相手には表示されません）");
           html += row("LINE URL", els.line.value.trim() + "（URLそのものは相手に表示されません）");
@@ -942,8 +944,8 @@
             "都道府県": els.prefecture.value,
             "自己PR": packBio(els.bio.value),
             "マッチング項目": state.purposes.join("・"),
-            "知り合いたい人": els.want.value.trim(),
-            "知り合いたくない人": els.avoid.value.trim(),
+            "知り合いたい人": packBio(els.want.value),
+            "知り合いたくない人": packBio(els.avoid.value),
             "LINE URL": els.line.value.trim(),
             "公式ライン": $("snsLine").value.trim(),
             "Gmail": els.gmail.value.trim()
