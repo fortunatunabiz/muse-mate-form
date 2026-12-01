@@ -443,7 +443,7 @@
             <div class="field" data-required="bio">
               <label class="flabel" for="bio">自己紹介 <span class="req">必須</span></label>
               <textarea id="bio" placeholder="例：東京で小さなカフェを営んでいます。地域の人とゆるくつながれる場づくりに関心があります。休日は散歩と写真が好きです。"></textarea>
-              <p class="note">カードに表示され、Muse同士のすり合わせにも使われます。あとからあなたのMuseとの会話で書き換えることもできます。</p>
+              <p class="note">カードに表示され、Muse同士のすり合わせにも使われます。あとからあなたのMuseとの会話で書き換えることもできます。改行を入れた場合、改行は自動で修正され、文章は詰めて登録されます。</p>
               <p class="err">自己紹介を入力してください。</p>
             </div>
 
@@ -815,10 +815,15 @@
           $("pvInitial").textContent = name ? name.charAt(0) : "名";
           /* meta line: prefecture, as in the app */
           $("pvMeta").textContent = els.prefecture.value || "お住まいの都道府県";
-          var bioTxt = els.bio.value.trim();
+          var bioTxt = packBio(els.bio.value);
           var pvBio = $("pvBio");
           pvBio.textContent = bioTxt || "自己紹介がここに表示されます";
           pvBio.classList.toggle("empty", !bioTxt);
+        }
+
+        /* 自己紹介の改行は自動で修正し、詰めて登録する */
+        function packBio(s){
+          return String(s).replace(/[\r\n]+/g, "").trim();
         }
 
         function esc(s){
@@ -903,7 +908,7 @@
           html += row("表示名", els.displayName.value.trim());
           html += row("性別", els.gender.value + "（カード上部の色分けに使用）");
           html += row("都道府県", els.prefecture.value + "（エリアは運営側で分類）");
-          html += row("自己紹介", els.bio.value.trim());
+          html += row("自己紹介", packBio(els.bio.value));
           html += row("目的", state.purposes.join("、"));
           html += row("知り合いたい人", els.want.value.trim());
           html += row("知り合いたくない人", els.avoid.value.trim());
@@ -935,7 +940,7 @@
             "表示名": els.displayName.value.trim(),
             "性別": els.gender.value,
             "都道府県": els.prefecture.value,
-            "自己PR": els.bio.value.trim(),
+            "自己PR": packBio(els.bio.value),
             "マッチング項目": state.purposes.join("・"),
             "知り合いたい人": els.want.value.trim(),
             "知り合いたくない人": els.avoid.value.trim(),
