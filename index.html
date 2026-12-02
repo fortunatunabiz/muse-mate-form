@@ -423,6 +423,17 @@
               <p class="err">性別を選択してください。</p>
             </div>
 
+            <div class="field" data-required="age">
+              <label class="flabel" for="age">年代 <span class="req">必須</span></label>
+              <select id="age">
+                <option value="">選択してください</option>
+                <option>20代</option><option>30代</option><option>40代</option><option>50代</option>
+                <option>60代</option><option>70代</option><option>80代</option><option>90代</option>
+              </select>
+              <p class="note">すり合わせの要約情報として使います。具体的な年齢は相手に表示されません。</p>
+              <p class="err">年代を選択してください。</p>
+            </div>
+
             <div class="field" data-required="prefecture">
               <label class="flabel" for="prefecture">お住まいの都道府県 <span class="req">必須</span></label>
               <select id="prefecture">
@@ -565,7 +576,7 @@
               <p>MUSE MATE運営（以下「運営」）は、参加者の個人情報を以下のとおり取り扱います。</p>
 
               <h3>1. 取得する情報</h3>
-              <p>本フォームで入力いただく情報（プロフィール画像、本名、表示名、性別、お住まいの都道府県、自己紹介、マッチングの目的、知り合いたい人・知り合いたくない人、LINEのURL、Gmailのアドレス、任意で入力いただくSNSのURL）と、Googleカレンダー連携の許可時に取得するカレンダーの空き時間の情報です。お住まいの都道府県は、運営側でエリア（地方区分）への分類にも使います。登録後に、ご本人のMuseとの会話で追加されたプロフィール項目（MBTI・動物占い、肩書き・業種・職種、興味タグ、経歴、SNSのURLなど）も含みます。</p>
+              <p>本フォームで入力いただく情報（プロフィール画像、本名、表示名、性別、年代、お住まいの都道府県、自己紹介、マッチングの目的、知り合いたい人・知り合いたくない人、LINEのURL、Gmailのアドレス、任意で入力いただくSNSのURL）と、Googleカレンダー連携の許可時に取得するカレンダーの空き時間の情報です。お住まいの都道府県は、運営側でエリア（地方区分）への分類にも使います。登録後に、ご本人のMuseとの会話で追加されたプロフィール項目（MBTI・動物占い、肩書き・業種・職種、興味タグ、経歴、SNSのURLなど）も含みます。</p>
 
               <h3>2. 利用目的</h3>
               <ul>
@@ -685,7 +696,7 @@
         var state = { photo:false, calendar:false, purposes:[], consent:false, patternOverride:null };
 
         var els = {
-          realName:$("realName"), displayName:$("displayName"), gender:$("gender"),
+          realName:$("realName"), displayName:$("displayName"), gender:$("gender"), age:$("age"),
           prefecture:$("prefecture"), bio:$("bio"),
           want:$("wantMeet"), avoid:$("avoidMeet"), line:$("lineUrl"), gmail:$("gmail")
         };
@@ -753,6 +764,7 @@
         });
 
         els.gender.addEventListener("change", function(){ if(this.value) clearInvalid("gender"); });
+        els.age.addEventListener("change", function(){ if(this.value) clearInvalid("age"); });
         els.prefecture.addEventListener("change", function(){ if(this.value) clearInvalid("prefecture"); });
 
         /* privacy consent: checkable without reading the terms */
@@ -841,6 +853,7 @@
             {key:"realname", ok:!!els.realName.value.trim()},
             {key:"displayname", ok:!!els.displayName.value.trim()},
             {key:"gender", ok:!!els.gender.value},
+            {key:"age", ok:!!els.age.value},
             {key:"prefecture", ok:!!els.prefecture.value},
             {key:"bio", ok:!!els.bio.value.trim()},
             {key:"purpose", ok:state.purposes.length > 0},
@@ -853,7 +866,7 @@
           ];
         }
         var KEY_NAMES = {
-          photo:"プロフィール画像", realname:"本名", displayname:"表示名", gender:"性別",
+          photo:"プロフィール画像", realname:"本名", displayname:"表示名", gender:"性別", age:"年代",
           prefecture:"都道府県", bio:"自己紹介", purpose:"マッチングの目的",
           want:"知り合いたい人", avoid:"知り合いたくない人", gmail:"Gmail",
           line:"LINE URL", calendar:"Googleカレンダー連携", privacy:"個人情報の取扱いへの同意"
@@ -909,6 +922,7 @@
           html += row("本名", els.realName.value.trim() + "（運営のみ管理）");
           html += row("表示名", els.displayName.value.trim());
           html += row("性別", els.gender.value + "（カード上部の色分けに使用）");
+          html += row("年代", els.age.value);
           html += row("都道府県", els.prefecture.value + "（エリアは運営側で分類）");
           html += row("自己紹介", packBio(els.bio.value));
           html += row("目的", state.purposes.join("、"));
@@ -941,6 +955,7 @@
             "本名": els.realName.value.trim(),
             "表示名": els.displayName.value.trim(),
             "性別": els.gender.value,
+            "年代": els.age.value,
             "都道府県": els.prefecture.value,
             "自己PR": packBio(els.bio.value),
             "マッチング項目": state.purposes.join("・"),
